@@ -1,24 +1,37 @@
 # UCS Category Taxonomy (`DATABASE.UCS-Taxonomy`)
 
-> **Type**: `doc` Softapp Launcher Manifest Entry  
-> **Target App Route**: `N/A`
+> **Type**: launcher manifest only — no source of its own
+> **Points at**: `Softapps/DATATYPE/DATATYPE.soundfx.UCS`
+> **Remote**: `https://github.com/LikeDotAudio/APK.softapp.DATABASE.UCS-Taxonomy.git`
 
 ---
 
-## 📌 Architectural Purpose & Role
+## What it is
 
-This directory serves as a **Softapp Launcher & Manifest Declaration** for the APK.audio WebPortal launcher.
+This repository is two files: this README and `display.json`. It puts **UCS Category
+Taxonomy** on the launcher. The taxonomy is not here. It lives in
+`Softapps/DATATYPE/DATATYPE.soundfx.UCS`:
 
-### Why this directory contains no standalone executable source code:
-- **UI & Frontend Implementation**: Built directly within the consolidated Single-Page Application (SPA) frontend in [`Scanalyzer.Like.audio`](../SCANALYZER.Like.audio/Web_Front) and loaded via deep-link routes (e.g. `N/A`).
-- **Backend / DSP Engine**: Feature extraction and data processing are handled by high-performance Rust WASM engines in `oaRustCore` or centralized Python MQTT storage services.
-- **Manifest Definition**: This folder registers `UCS Category Taxonomy` on the WebPortal launch grid via `display.json`.
+- `categories/*.json` — UCS v8.2.1, 94 categories, 828 subcategories, each with synonyms and an
+  `acoustic_signature` (morphology, separability tier, gates, priors);
+- `validate_signatures.py` — checks every signature against the spec;
+- `fsd50k_calibrate.py` and its crosswalk/calibration JSON — the measurement behind the priors.
 
----
+The signature grammar and scoring math are in
+`Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Documentation/Specs/ucs_signature_spec.md`.
+The Scanalyzer reaches this folder through a symlink,
+`SCANALYZER.Like.audio/02_DATABASES/DATABASE.UCS-Taxonomy -> ../../DATABASE.UCS-Taxonomy`.
 
-## ⚙️ Manifest Metadata
+## The manifest
 
-- **Description**: Universal Category System (UCS) 753-subcategory taxonomy mapping rules, acoustic signatures, and classification specs.
-- **Arrays In**: `[]`
-- **Data Out**: `[]`
-- **Data Channels**: `[]`
+`display.json` is read by `walk_project()` / `place_app()` in
+`PODS/POD.THIN/WEB.OsApi/SRC/server.py`. Its `entry`, `UCS/README.md`, is not a file in this
+folder, so the reader skips it and opens the folder itself. `kind: "doc"` and `topic` are not
+read by that reader; nothing publishes on `APK.audio/Gui/Display/UCS_Taxonomy`.
+`subGroup: "Taxonomy"` does not start with a digit, so it files the folder at no pipeline stage.
+
+## Philosophy
+
+- **One copy of the taxonomy.** The data lives once, in `DATATYPE.soundfx.UCS`, where the sample
+  analyzer's `build.rs` compiles it in; this folder only points at it.
+- **A soft app declares itself.** The folder exists to carry `display.json`.
