@@ -12,4 +12,4 @@ Is `DATABASE.UCS-Taxonomy` deployed? Written by `.apk.scripts/smoke.py` from the
 
 Re-run: `python3 .apk.scripts/smoke.py PODS/POD.THIN/Softapps/DATABASE/DATABASE.UCS-Taxonomy`
 
-<!-- smoke:sig 98cb62c0bbe4 since 2026-10-30 12:51 EDT -->
+<!-- smoke:sig 8a13f31c0c19 since 2026-10-30 12:51 EDT -->
