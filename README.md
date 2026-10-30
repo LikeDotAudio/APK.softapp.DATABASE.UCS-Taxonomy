@@ -35,3 +35,7 @@ read by that reader; nothing publishes on `APK.audio/Gui/Display/UCS_Taxonomy`.
 - **One copy of the taxonomy.** The data lives once, in `DATATYPE.soundfx.UCS`, where the sample
   analyzer's `build.rs` compiles it in; this folder only points at it.
 - **A soft app declares itself.** The folder exists to carry `display.json`.
+
+<!-- wiki:smoke -->
+**Smoke test** — ✅ PASS 1/1 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
+<!-- /wiki:smoke -->
