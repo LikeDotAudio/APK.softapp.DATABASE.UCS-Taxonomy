@@ -36,6 +36,9 @@ read by that reader; nothing publishes on `APK.audio/Gui/Display/UCS_Taxonomy`.
   analyzer's `build.rs` compiles it in; this folder only points at it.
 - **A soft app declares itself.** The folder exists to carry `display.json`.
 
+## 📚 Wiki
+Principles, architecture and delivery: [Documentation/README.md](Documentation/README.md).
+
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 1/1 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
 <!-- /wiki:smoke -->
