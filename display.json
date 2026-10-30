@@ -6,8 +6,8 @@
   "subGroup": "Taxonomy",
   "kind": "doc",
   "class": "execution",
-  "entry": "UCS/README.md",
   "description": "Points at the Universal Category System (UCS v8.2.1) taxonomy in DATATYPE.soundfx.UCS: 94 categories, 828 subcategories, each with an acoustic signature.",
   "topic": "APK.audio/Gui/Display/UCS_Taxonomy",
-  "autostart": false
+  "autostart": false,
+  "tech": "folder"
 }
