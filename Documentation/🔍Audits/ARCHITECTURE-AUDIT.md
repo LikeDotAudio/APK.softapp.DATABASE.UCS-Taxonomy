@@ -9,7 +9,7 @@ A launcher manifest that points at the UCS v8.2.1 taxonomy — it owns no data. 
 ## Context map
 | Talks to | How (topic / endpoint / file / import) | Relationship |
 |---|---|---|
-| WEB.OsApi `walk_project()` / `place_app()` | reads [display.json](../../display.json) | Conformist to the softapp manifest shape |
+| WEB.OsApi `walk_project()` / `place_app()` | reads `display.json` (removed) | Conformist to the softapp manifest shape |
 | `Softapps/DATATYPE/DATATYPE.soundfx.UCS` | prose pointer only (README); no link, import or entry | Customer of that repo's data (by description) |
 | `SCANALYZER.Like.audio/02_DATABASES/DATABASE.UCS-Taxonomy` | filesystem symlink in the Scanalyzer repo → `../../../DATABASE/DATABASE.UCS-Taxonomy` | Supplier (consumer holds a raw path into this repo) |
 | `APK.audio/Gui/Display/UCS_Taxonomy` | declared `topic` in `display.json`; nothing publishes or reads it | none (dead declaration) |
