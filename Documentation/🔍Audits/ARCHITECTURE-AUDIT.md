@@ -17,7 +17,7 @@ A launcher manifest that points at the UCS v8.2.1 taxonomy — it owns no data. 
 ## Scorecard
 | Category | Score (0–3) | Finding |
 |---|---|---|
-| Coupling & Cohesion | 2 | No code and no manifest; the Scanalyzer still symlinks into this pointer folder (its change; handoff filed). |
+| Coupling & Cohesion | 3 | No code and no manifest; the Scanalyzer's symlink was removed 2026-10-30. |
 | Boundary Integrity | 3 | Nothing to wrap. |
 | Duplication Control | 3 | One tile for the dataset, at the data (delivered). |
 | Testing & Contracts | 3 | No restated fact left to test; the data repo's page and validator count from the data (delivered). |
@@ -26,6 +26,6 @@ Score key: 3 meets the standard · 2 minor gaps · 1 significant gaps · 0 absen
 
 ## Findings
 1. **Good — data lives once.** README and [ARCHITECTURE.md](../%F0%9F%A7%A9Manual%20and%20Artifacts/ARCHITECTURE.md) are explicit that the categories, validator and calibration live only in `DATATYPE.soundfx.UCS` and are compiled in by `PROCESSOR.SampleAnalyzer/build.rs`.
-2. **Inbound symlink.** `SCANALYZER.Like.audio/02_DATABASES/DATABASE.UCS-Taxonomy` still lands on this pointer folder; retargeting it at `DATATYPE.soundfx.UCS` belongs to SCANALYZER.Like.audio (handoff filed).
+2. **Resolved — inbound symlink.** The Scanalyzer removed `02_DATABASES/DATABASE.UCS-Taxonomy` on 2026-10-30.
 
 Delivered items were removed from this page; see [🌍Publishing/DELIVERY.md](../%F0%9F%8C%8DPublishing/DELIVERY.md#delivered-from-the-2026-10-30-audit).

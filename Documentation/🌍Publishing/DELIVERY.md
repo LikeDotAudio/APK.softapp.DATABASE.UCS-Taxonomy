@@ -18,3 +18,4 @@ Repository: `https://github.com/LikeDotAudio/APK.softapp.DATABASE.UCS-Taxonomy.g
 - **README fixed** — the stale `entry: UCS/README.md` paragraph is gone and the symlink target is the real `../../../DATABASE/DATABASE.UCS-Taxonomy`.
 - **Unused `topic` dropped** — with the manifest; the new tile declares none.
 - **Smoke of the counts** — no count is restated here any more; the new page counts what it fetches from `categories/` and the data repo's validator checks `index.json`'s header counts, so there is no typed number to drift. Handoff filed for the Scanalyzer to retarget its `02_DATABASES/DATABASE.UCS-Taxonomy` symlink.
+- **Inbound symlink removed upstream** — SCANALYZER.Like.audio dropped `02_DATABASES/DATABASE.UCS-Taxonomy` (S01, 2026-10-30).

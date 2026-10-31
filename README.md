@@ -22,9 +22,8 @@ into one at the data (the HARDWARE.BareMetal precedent: the source generates its
 - **The spec**: `DATATYPE.soundfx.UCS/Documentation/🧩Manual and Artifacts/ucs_signature_spec.md`.
 
 The last `display.json` is in this repository's history (the commit before the one that
-removed it). The repository is kept, not deleted. The Scanalyzer's symlink
-`SCANALYZER.Like.audio/02_DATABASES/DATABASE.UCS-Taxonomy -> ../../../DATABASE/DATABASE.UCS-Taxonomy`
-still lands here; retargeting it at `DATATYPE.soundfx.UCS` is that repo's change.
+removed it). The repository is kept, not deleted. The Scanalyzer's `02_DATABASES/DATABASE.UCS-Taxonomy` symlink
+was removed on 2026-10-30 (SCANALYZER.Like.audio).
 
 ## 📚 Wiki
 Principles, architecture and delivery: [Documentation/README.md](Documentation/README.md).
