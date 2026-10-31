@@ -1,40 +1,30 @@
-# UCS Category Taxonomy (`DATABASE.UCS-Taxonomy`)
+# UCS Category Taxonomy (`DATABASE.UCS-Taxonomy`) — a pointer
 
-> **Type**: launcher manifest only — no source of its own
-> **Points at**: `Softapps/DATATYPE/DATATYPE.soundfx.UCS`
+> **Type**: pointer — no manifest, no code, no data
+> **The taxonomy and its launcher tile**: `Softapps/DATATYPE/DATATYPE.soundfx.UCS`
 > **Remote**: `https://github.com/LikeDotAudio/APK.softapp.DATABASE.UCS-Taxonomy.git`
 
 ---
 
-## What it is
+## Where it went (2026-10-30)
 
-This repository is two files: this README and `display.json`. It puts **UCS Category
-Taxonomy** on the launcher. The taxonomy is not here. It lives in
-`Softapps/DATATYPE/DATATYPE.soundfx.UCS`:
+This folder used to carry a `display.json` ("UCS Category Taxonomy", Scanalyzer › Taxonomy)
+that opened this folder, which held only docs — a second launcher tile for data that
+`DATATYPE.soundfx.UCS` already described with its own manifest. The two tiles were collapsed
+into one at the data (the HARDWARE.BareMetal precedent: the source generates its tile):
 
-- `categories/*.json` — UCS v8.2.1, 94 categories, 828 subcategories, each with synonyms and an
-  `acoustic_signature` (morphology, separability tier, gates, priors);
-- `validate_signatures.py` — checks every signature against the spec;
-- `fsd50k_calibrate.py` and its crosswalk/calibration JSON — the measurement behind the priors.
+- **The tile** is now `Softapps/DATATYPE/DATATYPE.soundfx.UCS/display.json` — same id
+  `UCS_Taxonomy`, same name and place (Scanalyzer › Taxonomy) — and it opens that repo's
+  `index.html`, a read-only browser over `categories/*.json` that counts what it reads.
+- **The data**: `categories/*.json` (UCS v8.2.1 + the 8.2.APK instrument extension), the
+  vocabulary `signature_vocabulary.json`, the validator and calibrators — all in
+  `DATATYPE.soundfx.UCS`, compiled into the sample analyzer by `PROCESSOR.SampleAnalyzer/build.rs`.
+- **The spec**: `DATATYPE.soundfx.UCS/Documentation/🧩Manual and Artifacts/ucs_signature_spec.md`.
 
-The signature grammar and scoring math are in
-`Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Documentation/Specs/ucs_signature_spec.md`.
-The Scanalyzer reaches this folder through a symlink,
-`SCANALYZER.Like.audio/02_DATABASES/DATABASE.UCS-Taxonomy -> ../../DATABASE.UCS-Taxonomy`.
-
-## The manifest
-
-`display.json` is read by `walk_project()` / `place_app()` in
-`PODS/POD.THIN/WEB.OsApi/SRC/server.py`. Its `entry`, `UCS/README.md`, is not a file in this
-folder, so the reader skips it and opens the folder itself. `kind: "doc"` and `topic` are not
-read by that reader; nothing publishes on `APK.audio/Gui/Display/UCS_Taxonomy`.
-`subGroup: "Taxonomy"` does not start with a digit, so it files the folder at no pipeline stage.
-
-## Philosophy
-
-- **One copy of the taxonomy.** The data lives once, in `DATATYPE.soundfx.UCS`, where the sample
-  analyzer's `build.rs` compiles it in; this folder only points at it.
-- **A soft app declares itself.** The folder exists to carry `display.json`.
+The last `display.json` is in this repository's history (the commit before the one that
+removed it). The repository is kept, not deleted. The Scanalyzer's symlink
+`SCANALYZER.Like.audio/02_DATABASES/DATABASE.UCS-Taxonomy -> ../../../DATABASE/DATABASE.UCS-Taxonomy`
+still lands here; retargeting it at `DATATYPE.soundfx.UCS` is that repo's change.
 
 ## 📚 Wiki
 Principles, architecture and delivery: [Documentation/README.md](Documentation/README.md).
