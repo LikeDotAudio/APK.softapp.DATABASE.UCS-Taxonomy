@@ -19,3 +19,6 @@ Repository: `https://github.com/LikeDotAudio/APK.softapp.DATABASE.UCS-Taxonomy.g
 - **Unused `topic` dropped** — with the manifest; the new tile declares none.
 - **Smoke of the counts** — no count is restated here any more; the new page counts what it fetches from `categories/` and the data repo's validator checks `index.json`'s header counts, so there is no typed number to drift. Handoff filed for the Scanalyzer to retarget its `02_DATABASES/DATABASE.UCS-Taxonomy` symlink.
 - **Inbound symlink removed upstream** — SCANALYZER.Like.audio dropped `02_DATABASES/DATABASE.UCS-Taxonomy` (S01, 2026-10-30).
+
+## Releases
+- **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
