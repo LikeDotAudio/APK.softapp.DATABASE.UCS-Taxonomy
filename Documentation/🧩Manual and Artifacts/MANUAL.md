@@ -10,7 +10,7 @@ The data and the launcher tile are in the repository `DATATYPE.soundfx.UCS`.
 
 ## Install and start
 
-There is nothing to install here.
+You do not install anything here.
 
 ## Operate
 
@@ -36,4 +36,4 @@ The picture shows the page that the tile opens. That page belongs to `DATATYPE.s
 ## Limits
 
 - This repository keeps no copy of the taxonomy.
-- The browser page is read-only.
+- The browser page only shows data.
