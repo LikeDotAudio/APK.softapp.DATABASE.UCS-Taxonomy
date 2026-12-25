@@ -11,3 +11,7 @@ The repository keeps no running contract: no manifest, no code, no data (`README
 | Launcher tile, id `UCS_Taxonomy` | `DATATYPE.soundfx.UCS/display.json` |
 
 External standard: UCS, the Universal Category System for sound libraries.
+
+## Audit coverage
+
+This repository holds no source, config or script file: only `README.md` and `Documentation/`. The paths in the table were not opened in this audit, apart from this table. `README.md` and the other documentation pages were not audited.
