@@ -4,7 +4,7 @@
 Nothing to build. The only check is `.apk.scripts/smoke.py` (HEAD on origin) — [SMOKE.md](../%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md). No CI workflow.
 
 ## Where it lands
-- **No manifest any more** (2026-10-30); the README and wiki ride with the Softapps tree: into WEB.Frontend-Assets and Storage-Portal on a node (`up-stack.sh WEB.Frontend-Assets`, `up-stack.sh DATABASE.server.SQL` after an edit), and to `https://apk.audio/APK:Softapps/DATABASE/DATABASE.UCS-Taxonomy/` through the root repo's `ci.yml` FTPS deploy after a submodule bump.
+- **No manifest any more** (2026-10-30); the README and wiki ride with the Softapps tree: into WEB.Frontend-Assets on a node (`up-stack.sh WEB.Frontend-Assets` after an edit; Storage-Portal proxies to it), and to `https://apk.audio/APK:Softapps/DATABASE/DATABASE.UCS-Taxonomy/` through the root repo's `ci.yml` FTPS deploy after a submodule bump.
 - **The taxonomy it names** ships with `DATATYPE.soundfx.UCS` and is compiled into the sample analyzer by its `build.rs` — that repo's delivery, not this one's.
 
 ## Not automated
